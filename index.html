@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Convite Tosco</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page page-home">
+    <audio class="audio" autoplay loop>
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+    <main class="card">
+      <section class="screen screen-home is-active" data-screen="home">
+        <h1>role hj?</h1>
+        <div class="buttons">
+          <button class="btn btn-yes" type="button" data-go="yes">sim</button>
+          <button class="btn btn-no" type="button" data-go="no">nao</button>
+        </div>
+      </section>
+      <section class="screen" data-screen="yes">
+        <h1>te busco as 20h</h1>
+        <button class="btn btn-back" type="button" data-go="home">
+          voltar
+        </button>
+      </section>
+      <section class="screen" data-screen="no">
+        <h1>amanha sua mae vai te contar uma noticia engracada</h1>
+        <button class="btn btn-back" type="button" data-go="home">
+          voltar
+        </button>
+      </section>
+    </main>
+    <script>
+      const screens = document.querySelectorAll("[data-screen]");
+      const buttons = document.querySelectorAll("[data-go]");
+
+      const showScreen = (name) => {
+        screens.forEach((screen) => {
+          screen.classList.toggle("is-active", screen.dataset.screen === name);
+        });
+      };
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          showScreen(button.dataset.go);
+        });
+      });
+    </script>
+  </body>
+</html>
